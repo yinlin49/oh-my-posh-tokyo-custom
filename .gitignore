@@ -1,0 +1,15 @@
+# Backup files
+*.bak
+*.bak.*
+*~
+
+# Temporary files
+*.tmp
+*.log
+.vscode/
+.idea/
+
+# OS specific
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
