@@ -1,19 +1,19 @@
 # Oh My Posh — Tokyo Custom Theme with Python Virtual Environment Indicator
 
-Customization của theme **Tokyo** dành cho [Oh My Posh](https://ohmyposh.dev/) trên Windows PowerShell / PowerShell 7+ (`pwsh`), bổ sung segment nhận diện và hiển thị Python Virtual Environment (`venv`, `.venv`, `conda`) theo một dòng riêng biệt, giữ nguyên cấu trúc và màu sắc đặc trưng của theme Tokyo.
+A customization of the **Tokyo** theme for [Oh My Posh](https://ohmyposh.dev/) on Windows PowerShell / PowerShell 7+ (`pwsh`), adding a dedicated line segment to detect and display the active Python Virtual Environment (`venv`, `.venv`, `conda`) while preserving the original Tokyo theme structure and color palette.
 
 ---
 
 ## 📸 Preview Prompt
 
-### Khi chưa kích hoạt virtual environment:
+### Without an active virtual environment:
 ```text
 ┏[ 11/08/2026 @ 9:34:20 AM +07][ dinhq ::  yinlin][ RAM: 24/47GB][ 100][ 0s]
 ┣[ ~\Workspace\temp-cad]
 └─> 
 ```
 
-### Khi kích hoạt `.venv`:
+### With `.venv` activated:
 ```text
 ┏[ 11/08/2026 @ 9:34:20 AM +07][ dinhq ::  yinlin][ RAM: 24/47GB][ 100][ 0s]
 ┣[ Python: .venv]
@@ -21,7 +21,7 @@ Customization của theme **Tokyo** dành cho [Oh My Posh](https://ohmyposh.dev/
 └─> 
 ```
 
-### Khi kích hoạt virtual environment tên khác (ví dụ `machine-learning`):
+### With a custom-named virtual environment activated (e.g., `machine-learning`):
 ```text
 ┏[ 11/08/2026 @ 9:34:20 AM +07][ dinhq ::  yinlin][ RAM: 24/47GB][ 100][ 0s]
 ┣[ Python: machine-learning]
@@ -31,34 +31,34 @@ Customization của theme **Tokyo** dành cho [Oh My Posh](https://ohmyposh.dev/
 
 ---
 
-## ✨ Điểm nổi bật & Cải tiến
+## ✨ Highlights & Improvements
 
 1. **Dedicated Python venv Line (`display_mode: environment`):**
-   - Chỉ xuất hiện khi có environment thực sự được kích hoạt (`VIRTUAL_ENV`, `CONDA_DEFAULT_ENV`).
-   - Tự động ẩn đi khi `deactivate` mà không để lại dòng trống hay ký tự `┣` mồ côi.
-   - Thư mục có chứa folder `.venv` nhưng chưa chạy `Activate.ps1` sẽ **không** hiển thị (tránh báo ảo).
-   - Thiết lập `folder_name_fallback: false` để giữ đúng tên `.venv` hoặc tên tùy chỉnh thay vì bị đổi thành tên thư mục cha.
-   - Thiết lập `home_enabled: true` để indicator không bị biến mất khi di chuyển về thư mục `$HOME` (`~`).
+   - Appears only when a virtual environment is actually activated (`VIRTUAL_ENV`, `CONDA_DEFAULT_ENV`).
+   - Automatically hides on `deactivate` without leaving an empty line or an orphaned `┣` character.
+   - Directories containing a `.venv` folder that have not run `Activate.ps1` will **not** display the indicator (prevents false positives).
+   - Sets `folder_name_fallback: false` to keep the exact `.venv` or custom environment name instead of falling back to the parent folder name.
+   - Sets `home_enabled: true` so the indicator does not disappear when navigating to `$HOME` (`~`).
 
-2. **PowerShell Profile tối ưu & ổn định:**
-   - **Loại bỏ hoàn toàn lệnh `Get-AppxPackage`**: Lệnh cũ khởi chạy một tiến trình PowerShell 5.1 con ngầm để dò đường dẫn cài đặt Store làm chậm thời gian mở terminal từ 1-2 giây.
-   - **Loại bỏ cache `theme-path.txt`**: Cấu hình theme trực tiếp qua đường dẫn chuẩn `$env:LOCALAPPDATA\oh-my-posh\tokyo-custom.omp.json`, độc lập với các bản update Oh My Posh.
-   - **Cross-edition compatibility**: Tương thích mượt mà cho cả PowerShell Core 7+ (`pwsh`) và Windows PowerShell 5.1 (`powershell.exe`).
-   - **Bảo toàn giao diện sáng (Light Terminal)**: Lưu giữ cấu hình màu PSReadLine và `Terminal-Icons` cho nền sáng (One Half Light).
+2. **Optimized & Reliable PowerShell Profile:**
+   - **Completely removes `Get-AppxPackage`**: The old command spawned a background PowerShell 5.1 child process to locate the Store installation path, slowing terminal startup by 1–2 seconds.
+   - **Removes `theme-path.txt` cache**: Points directly to the standard path `$env:LOCALAPPDATA\oh-my-posh\tokyo-custom.omp.json`, independent of Oh My Posh updates.
+   - **Cross-edition compatibility**: Works seamlessly on both PowerShell Core 7+ (`pwsh`) and Windows PowerShell 5.1 (`powershell.exe`).
+   - **Light Terminal theme preserved**: Retains PSReadLine and `Terminal-Icons` color configurations for light backgrounds (One Half Light).
 
 ---
 
-## 🛠️ Yêu cầu môi trường
+## 🛠️ Prerequisites
 
-- **PowerShell**: PowerShell 7+ (`pwsh`) hoặc Windows PowerShell 5.1.
-- **Oh My Posh**: Phiên bản 31+ (khuyến nghị cài qua `winget` hoặc `scoop`):
+- **PowerShell**: PowerShell 7+ (`pwsh`) or Windows PowerShell 5.1.
+- **Oh My Posh**: Version 31+ (recommended installation via `winget` or `scoop`):
   ```powershell
   winget install JanDeDobbeleer.OhMyPosh -s winget
   ```
-- **Nerd Font**: Font có hỗ trợ glyphs đầy đủ như **JetBrainsMono Nerd Font**, **MesloLGS NF**, hoặc **CaskaydiaCove NF**.
-  - Tải tại: [Nerd Fonts Releases](https://www.nerdfonts.com/font-downloads)
-  - Cấu hình trong Windows Terminal: `Settings -> Profiles -> Defaults -> Appearance -> Font face: JetBrainsMono Nerd Font`.
-- **PowerShell Modules (tùy chọn nhưng khuyến nghị)**:
+- **Nerd Font**: A font with full glyph support such as **JetBrainsMono Nerd Font**, **MesloLGS NF**, or **CaskaydiaCove NF**.
+  - Download from: [Nerd Fonts Releases](https://www.nerdfonts.com/font-downloads)
+  - Configure in Windows Terminal: `Settings -> Profiles -> Defaults -> Appearance -> Font face: JetBrainsMono Nerd Font`.
+- **PowerShell Modules (optional, recommended)**:
   ```powershell
   Install-Module -Name Terminal-Icons -Scope CurrentUser -Force
   Install-Module -Name PSReadLine -Scope CurrentUser -Force
@@ -66,77 +66,77 @@ Customization của theme **Tokyo** dành cho [Oh My Posh](https://ohmyposh.dev/
 
 ---
 
-## 🚀 Hướng dẫn cài đặt
+## 🚀 Installation
 
-### Cách 1: Tự động bằng script `install.ps1`
+### Option 1: Automatic via `install.ps1`
 
-1. Clone repository về máy:
+1. Clone the repository:
    ```powershell
    git clone https://github.com/yinlin49/oh-my-posh-tokyo-custom.git $env:USERPROFILE\Workspace\oh-my-posh-tokyo-custom
    cd $env:USERPROFILE\Workspace\oh-my-posh-tokyo-custom
    ```
-2. Chạy script cài đặt:
+2. Run the install script:
    ```powershell
    .\install.ps1
    ```
-   Script sẽ tự động:
-   - Copy `tokyo-custom.omp.json` vào `%LOCALAPPDATA%\oh-my-posh\`.
-   - Backup file `$PROFILE` hiện tại với timestamp.
-   - Cài đặt `Microsoft.PowerShell_profile.ps1` đã được tối ưu.
-   - Liên kết cho cả Windows PowerShell 5.1.
+   The script will automatically:
+   - Copy `tokyo-custom.omp.json` to `%LOCALAPPDATA%\oh-my-posh\`.
+   - Back up your existing `$PROFILE` file with a timestamp.
+   - Install the optimized `Microsoft.PowerShell_profile.ps1`.
+   - Link the profile for Windows PowerShell 5.1 as well.
 
-3. Tải lại cấu hình:
+3. Reload the configuration:
    ```powershell
    . $PROFILE
    ```
 
 ---
 
-### Cách 2: Cài đặt thủ công
+### Option 2: Manual Installation
 
-1. Copy file theme:
+1. Copy the theme file:
    ```powershell
    $dest = Join-Path $env:LOCALAPPDATA 'oh-my-posh'
    New-Item -ItemType Directory -Force -Path $dest | Out-Null
    Copy-Item .\tokyo-custom.omp.json "$dest\tokyo-custom.omp.json" -Force
    ```
 
-2. Cập nhật `$PROFILE`:
-   Mở file profile bằng editor:
+2. Update `$PROFILE`:
+   Open your profile file in an editor:
    ```powershell
    notepad $PROFILE
    ```
-   Dán nội dung từ file `Microsoft.PowerShell_profile.ps1` vào và lưu lại.
+   Paste the contents of `Microsoft.PowerShell_profile.ps1` and save.
 
 ---
 
-## 🔄 Cập nhật Theme
+## 🔄 Updating the Theme
 
-Nếu bạn chỉnh sửa file `tokyo-custom.omp.json` trong repository này, chạy:
+If you edit `tokyo-custom.omp.json` in this repository, run:
 ```powershell
 .\update-theme.ps1
 ```
-để đồng bộ ngay vào thư mục local mà không cần khởi động lại máy.
+to immediately sync it to your local directory without restarting your machine.
 
 ---
 
-## 🧪 Kết quả kiểm thử
+## 🧪 Test Results
 
-| Trường hợp kiểm thử | Kết quả thực tế | Trạng thái |
+| Test Case | Actual Result | Status |
 |---|---|---|
-| Khởi động terminal PowerShell 7+ | Load thành công, 0 lỗi, startup tức thì | PASS |
-| Khởi động Windows PowerShell 5.1 | Load thành công, không lỗi cú pháp ANSI/color | PASS |
-| Khi chưa kích hoạt venv | Ẩn hoàn toàn dòng Python, không có dòng trống | PASS |
-| Kích hoạt `.venv` (`.\.venv\Scripts\Activate.ps1`) | Hiển thị `┣[ Python: .venv]` | PASS |
-| Kích hoạt environment tên tùy chỉnh | Hiển thị đúng tên environment | PASS |
-| Chạy `deactivate` | Dòng Python biến mất ngay lập tức | PASS |
-| Chuyển thư mục (`cd ~`, `cd ..`) khi venv vẫn active | Dòng Python vẫn hiển thị liên tục | PASS |
-| Thư mục có folder `.venv` nhưng chưa activate | Không hiển thị indicator | PASS |
-| Hoạt động trong Git repository | Hiển thị song song Project, Python, Git và Path | PASS |
-| Lệnh trước đó bị lỗi (exit code != 0) | Segment Status đổi màu hiển thị lỗi chính xác | PASS |
+| PowerShell 7+ terminal startup | Loaded successfully, 0 errors, instant startup | PASS |
+| Windows PowerShell 5.1 startup | Loaded successfully, no ANSI/color syntax errors | PASS |
+| No venv activated | Python line completely hidden, no blank line | PASS |
+| `.venv` activated (`.\.venv\Scripts\Activate.ps1`) | Displays `┣[ Python: .venv]` | PASS |
+| Custom-named environment activated | Displays the exact environment name | PASS |
+| Running `deactivate` | Python line disappears immediately | PASS |
+| Changing directory (`cd ~`, `cd ..`) while venv active | Python line remains visible continuously | PASS |
+| Directory has `.venv` folder but not activated | Indicator not displayed | PASS |
+| Inside a Git repository | Displays Project, Python, Git, and Path together | PASS |
+| Previous command failed (exit code != 0) | Status segment changes color to indicate error accurately | PASS |
 
 ---
 
 ## 📄 License
 
-MIT License. Dựa trên theme Tokyo gốc của tác giả [Jan De Dobbeleer (Oh My Posh)](https://github.com/JanDeDobbeleer/oh-my-posh).
+MIT License. Based on the original Tokyo theme by [Jan De Dobbeleer (Oh My Posh)](https://github.com/JanDeDobbeleer/oh-my-posh).
