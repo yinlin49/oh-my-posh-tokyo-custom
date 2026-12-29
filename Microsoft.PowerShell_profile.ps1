@@ -1,22 +1,23 @@
 Import-Module -Name Terminal-Icons -ErrorAction SilentlyContinue
 
-# Light background environment flag for CLI tools (Foreground 0 = Dark, Background 15 = Light)
-$env:COLORFGBG = "0;15"
+# Light background flag for CLI tools (0 = dark text, 15 = light background).
+# Windows Terminal uses One Half Light; the elevated conhost window is dark, so leave it unset there.
+if ($env:WT_SESSION) { $env:COLORFGBG = "0;15" }
 
-# PSReadLine colors for Light Terminal (One Half Light / White background)
+# PSReadLine colors: 39 = terminal's default foreground, readable on both light and dark backgrounds
 if (Get-Module -ListAvailable -Name PSReadLine) {
     Import-Module PSReadLine -ErrorAction SilentlyContinue
     $esc = [char]27
     $colors = @{
-        Default   = "$esc[30m"
+        Default   = "$esc[39m"
         Command   = "$esc[34m"
         Parameter = "$esc[35m"
-        Operator  = "$esc[30m"
+        Operator  = "$esc[39m"
         Variable  = "$esc[32m"
         String    = "$esc[33m"
         Number    = "$esc[35m"
         Type      = "$esc[36m"
-        Member    = "$esc[30m"
+        Member    = "$esc[39m"
         Comment   = "$esc[90m"
         Error     = "$esc[31m"
         Selection = "$esc[37;44m"

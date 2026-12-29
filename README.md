@@ -44,7 +44,7 @@ A customization of the **Tokyo** theme for [Oh My Posh](https://ohmyposh.dev/) o
    - **Completely removes `Get-AppxPackage`**: The old command spawned a background PowerShell 5.1 child process to locate the Store installation path, slowing terminal startup by 1–2 seconds.
    - **Removes `theme-path.txt` cache**: Points directly to the standard path `$env:LOCALAPPDATA\oh-my-posh\tokyo-custom.omp.json`, independent of Oh My Posh updates.
    - **Cross-edition compatibility**: Works seamlessly on both PowerShell Core 7+ (`pwsh`) and Windows PowerShell 5.1 (`powershell.exe`).
-   - **Light Terminal theme preserved**: Retains PSReadLine and `Terminal-Icons` color configurations for light backgrounds (One Half Light).
+   - **Works on light and dark backgrounds**: Icons and plain PSReadLine text use the terminal's default foreground (dark on One Half Light, light on a dark elevated console) instead of hardcoded black.
 
 ---
 
